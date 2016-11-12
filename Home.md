@@ -4,3 +4,15 @@ All those examples are inspired from mongo db univversity courses
 
 ## Aggregation
 We will use the [products](https://github.com/ahmedtoumi/mongo-db/blob/master/products__m101p.js) collection as an example
+To start we would like to translate this SQL request to mongo db :
+`select manufacturer, count(*) from products group by manufacturer`
+
+the result will be :
+`db.products.aggregate([`
+    `{$group:`
+     `{`
+	 `_id:"$manufacturer", `
+	 `num_products:{$sum:1}`
+     `}`
+    `}`
+`])`
