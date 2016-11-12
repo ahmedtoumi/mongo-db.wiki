@@ -8,11 +8,11 @@ To start we would like to translate this SQL request to mongo db :
 `select manufacturer, count(*) from products group by manufacturer`
 
 the result will be :
-`db.products.aggregate([`
-    `{$group:`
-     `{`
-	 `_id:"$manufacturer", `
-	 `num_products:{$sum:1}`
-     `}`
-    `}`
-`])`
+`db.products.aggregate([` <br />
+    `{$group:` <br />
+     `{` <br />
+	 `_id:"$manufacturer", ` <br />
+	 `num_products:{$sum:1}` <br />
+     `}` <br />
+    `}`<br />
+`])` <br />
