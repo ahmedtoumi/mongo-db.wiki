@@ -3,6 +3,9 @@
 All those examples are inspired from mongo db univversity courses
 
 ## Aggregation
+
+### Simple Examples
+
 We will use the [products](https://github.com/ahmedtoumi/mongo-db/blob/master/products__m101p.js) collection as an example
 To start we would like to translate this SQL request to mongo db :
 
@@ -33,3 +36,14 @@ the result will be :
     `}`<br />
 `])` <br />
 
+### Aggregation Pipeline
+1- $project -> reshape -> 1:1
+2- $match -> filter -> n:1
+3- $group -> aggregate -> n:1
+4- $sort -> sort -> 1:1
+5- $skip -> skips -> n:1
+6- $limit -> limits -> n:1
+7- $unwind -> normalize -> 1:n
+8- $out -> output -> 1:1
+9- $redact : security operator
+10- $geonear : to perform location queries
