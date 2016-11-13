@@ -36,6 +36,8 @@ the result will be :
     `}`<br />
 `])` <br />
 
+To Execute an aggregation query, mongo-db run through the collections that exist prior to stage of pipeline ($group) and then building a new set of documents with the _id as specified (manufacturer or category in the previous example) and then run the aggregation operator on the other fieldthat we have created (num_products in this example).
+
 ### Aggregation Pipeline
 the following are the stages in the aggregation pipeline
 
@@ -49,3 +51,4 @@ the following are the stages in the aggregation pipeline
 8. $out -> output -> 1:1
 9. $redact : security operator
 10. $geonear : to perform location queries
+
