@@ -52,6 +52,10 @@ the following are the stages in the aggregation pipeline
 9. $redact : security operator
 10. $geonear : to perform location queries
 
+### Aggregation expressions
+
+$sum, $avg, $min, $max, $push, $addToSet, $first, $last.
+
 ### Aggregation with compound grouping
 
 Now we would like to translate a more complicated query that combine more than one keys for grouping.
