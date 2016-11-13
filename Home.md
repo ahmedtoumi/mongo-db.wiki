@@ -61,23 +61,17 @@ the following are the stages in the aggregation pipeline
 When would like to calculate a population of a state if we know already the population on cities <br />
 
 `$> mongoimport --db agg --collection zips` [zips.json](https://github.com/ahmedtoumi/mongo-db/blob/master/zips.json) <br />
-`> db.states.aggregate([ {$group: {_id:"$state", population:{$sum:"$pop"} } }])`
+`> db.zips.aggregate([ {$group: {_id:"$state", population:{$sum:"$pop"} } }])`
 
  2. $avg
-This query is to calculate the prices average by category
-`db.products.aggregate([` <br />
-    `{$group:` <br />
-     `{` <br />
-	 `_id: {` <br />
-	     `"category":"$category"` <br />
-	 `},` <br />
-	 `avg_price:{$avg:"$price"}` <br />
-     `}` <br />
-    `}` <br />
-`])` <br />
+This query is to calculate the population average by state
+`db.zips.aggregate([{$group:{"_id":"$state" ,"average_pop":{$avg:"$pop"}}}])` <br />
 
+3. $addToSet
+The goal of this query is to collect postal codes for each city
+`db.zips.aggregate([{$group: {  _id: "$state" , "postal_codes":{$addToSet:"$_id"}}}])`<br />
 
- $min, $max, $push, $addToSet, $first, $last.
+ $min, $max, $push, $first, $last.
 
 ### Aggregation with compound grouping
 
