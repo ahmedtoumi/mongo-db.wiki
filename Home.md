@@ -7,6 +7,9 @@ All those examples are inspired from mongo db univversity courses
 ### Simple Examples
 
 We will use the [products](https://github.com/ahmedtoumi/mongo-db/blob/master/products__m101p.js) collection as an example
+NB: to import data in mongodb use this command line <br />
+`mongoimport --db dbName --collection collectionName fileName.json`
+
 To start we would like to translate this SQL request to mongo db :
 
 `select manufacturer, count(*) from products group by manufacturer`
