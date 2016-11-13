@@ -52,3 +52,5 @@ the following are the stages in the aggregation pipeline
 9. $redact : security operator
 10. $geonear : to perform location queries
 
+### Aggregation with compound grouping
+
