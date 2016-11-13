@@ -64,6 +64,18 @@ When would like to calculate a population of a state if we know already the popu
 `> db.states.aggregate([ {$group: {_id:"$state", population:{$sum:"$pop"} } }])`
 
  2. $avg
+This query is to calculate the prices average by category
+`db.products.aggregate([` <br />
+    `{$group:` <br />
+     `{` <br />
+	 `_id: {` <br />
+	     `"category":"$category"` <br />
+	 `},` <br />
+	 `avg_price:{$avg:"$price"}` <br />
+     `}` <br />
+    `}` <br />
+`])` <br />
+
 
  $min, $max, $push, $addToSet, $first, $last.
 
