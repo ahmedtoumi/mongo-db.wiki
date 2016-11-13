@@ -63,7 +63,7 @@ When would like to calculate a population of a state if we know already the popu
 `$> mongoimport --db agg --collection zips` [zips.json](https://github.com/ahmedtoumi/mongo-db/blob/master/zips.json) <br />
 `> db.zips.aggregate([ {$group: {_id:"$state", population:{$sum:"$pop"} } }])`
 
- 2. $avg
+2. $avg
 This query is to calculate the population average by state <br />
 `> db.zips.aggregate([{$group:{"_id":"$state" ,"average_pop":{$avg:"$pop"}}}])` <br />
 
@@ -72,10 +72,10 @@ The goal of this query is to collect postal codes for each city <br />
 `> db.zips.aggregate([{$group: {  _id: "$state" , "postal_codes":{$addToSet:"$_id"}}}])`
 
 4. $push
-The $push expression is similar as tha the $addToSet one but there is a small difference that the push don't check if there is already the same value on the created list (duplicated value is possible)
+The $push expression is similar as tha the $addToSet one but there is a small difference that the push don't check if there is already the same value on the created list (duplicated value is possible) <br />
 `> db.zips.aggregate([{$group: {  _id: "$state" , "postal_codes":{$push:"$_id"}}}])`
 
- 5. $min and $max
+5. $min and $max
 Those expressions allow to lookup for a minimum or a maximum on a field, but it's not clear enough as a document on result. <br />
 `> db.zips.aggregate([{$group: {  _id: "$state" , "pop":{$max:"$pop"}}}])`
 
