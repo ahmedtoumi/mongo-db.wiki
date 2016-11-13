@@ -37,6 +37,8 @@ the result will be :
 `])` <br />
 
 ### Aggregation Pipeline
+the following are the stages in the aggregation pipeline
+
 1. $project -> reshape -> 1:1
 2. $match -> filter -> n:1
 3. $group -> aggregate -> n:1
