@@ -6,7 +6,7 @@ All those examples are inspired from mongo db univversity courses
 
 ### Simple Examples
 
-We will use the [products](https://github.com/ahmedtoumi/mongo-db/blob/master/products__m101p.js) collection as an example
+We will use the [products](https://github.com/ahmedtoumi/mongo-db/blob/master/products.js) collection as an example
 NB: to import data in mongodb use this command line <br />
 `mongoimport --db dbName --collection collectionName fileName.json`
 
@@ -57,7 +57,15 @@ the following are the stages in the aggregation pipeline
 
 ### Aggregation expressions
 
-$sum, $avg, $min, $max, $push, $addToSet, $first, $last.
+1. $sum : 
+When would like to calculate a population of a state if we know already the population on cities <br />
+
+`mongoimport --db agg --collection zips` [zips.json](https://github.com/ahmedtoumi/mongo-db/blob/master/zips.json)
+`db.states.aggregate([ {$group: {_id:"$state", population:{$sum:"$pop"} } }])`
+
+ 2. $avg
+
+ $min, $max, $push, $addToSet, $first, $last.
 
 ### Aggregation with compound grouping
 
