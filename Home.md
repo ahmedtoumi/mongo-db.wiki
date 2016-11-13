@@ -8,14 +8,14 @@ All those examples are inspired from mongo db univversity courses
 
 We will use the [products](https://github.com/ahmedtoumi/mongo-db/blob/master/products.js) collection as an example
 NB: to import data in mongodb use this command line <br />
-`mongoimport --db dbName --collection collectionName fileName.json`
+`> mongoimport --db dbName --collection collectionName fileName.json`
 
 To start we would like to translate this SQL request to mongo db :
 
 `select manufacturer, count(*) from products group by manufacturer`
 
 the result will be :
-`db.products.aggregate([` <br />
+`> db.products.aggregate([` <br />
     `{$group:` <br />
      `{` <br />
 	 `_id:"$manufacturer", ` <br />
@@ -30,7 +30,7 @@ A second example :
 
 the result will be :
 
-`db.products.aggregate([` <br />
+`> db.products.aggregate([` <br />
     `{$group:` <br />
      `{` <br />
 	 `_id:"$category", ` <br />
@@ -60,8 +60,8 @@ the following are the stages in the aggregation pipeline
 1. $sum : 
 When would like to calculate a population of a state if we know already the population on cities <br />
 
-`mongoimport --db agg --collection zips` [zips.json](https://github.com/ahmedtoumi/mongo-db/blob/master/zips.json) <br />
-`db.states.aggregate([ {$group: {_id:"$state", population:{$sum:"$pop"} } }])`
+`$> mongoimport --db agg --collection zips` [zips.json](https://github.com/ahmedtoumi/mongo-db/blob/master/zips.json) <br />
+`> db.states.aggregate([ {$group: {_id:"$state", population:{$sum:"$pop"} } }])`
 
  2. $avg
 
@@ -75,7 +75,7 @@ _**SQL Query :**_ <br />
 `select manufacturer, category, count(*) from products group by manufacturer, category`
 
 _**Mongo Query:**_ <br />
-`db.products.aggregate([` <br />
+`> db.products.aggregate([` <br />
     `{$group:` <br />
      `{` <br />
 	 `_id: {` <br />
