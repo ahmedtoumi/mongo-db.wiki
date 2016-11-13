@@ -70,3 +70,5 @@ _**Mongo Query:**_ <br />
      `}` <br />
     `}` <br />
 `])` <br />
+
+**We have to explain that mongo db accept an object (json) in the _id field and that what we use to execute an aggregation we multiple key.**
