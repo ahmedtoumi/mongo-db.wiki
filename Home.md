@@ -60,7 +60,7 @@ the following are the stages in the aggregation pipeline
 1. $sum : 
 When would like to calculate a population of a state if we know already the population on cities <br />
 
-`mongoimport --db agg --collection zips` [zips.json](https://github.com/ahmedtoumi/mongo-db/blob/master/zips.json)
+`mongoimport --db agg --collection zips` [zips.json](https://github.com/ahmedtoumi/mongo-db/blob/master/zips.json) <br />
 `db.states.aggregate([ {$group: {_id:"$state", population:{$sum:"$pop"} } }])`
 
  2. $avg
