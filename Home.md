@@ -127,3 +127,6 @@ This is how it looks like a student document <br />
 
 As we see, if we would like to calculate the score average by class it's not possible to do it one shot because each student has multiple score
 `db.students.aggregate([{$group:{_id:{class_id:"$class_id", student_id:"$student_id"}, score:{$avg:"$scores.score"}}}, {$group:{_id:"$_id.class_id", score:{$avg:"$score"}}}])`
+
+### Aggregation Using Projection
+This aggregation allow to reshape a document.
