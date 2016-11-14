@@ -153,3 +153,7 @@ For example if we want to trasform this document <br />
 
 This query is the solution: <br />
 `db.zips.aggregate([{$project:{'zip':'$_id','city': {$toLower:"$city"}, 'pop':1, 'state':1, _id:0 }} ])`
+
+### Filtering data on Aggregation
+The use of $match before $group allow to filter data before execute the grouping aggregation. <br />
+`db.zips.aggregate([{$match:{state:"NY"}},{$group:{_id: "$city",  population: {$sum:"$pop"}, zip_codes: {$addToSet: "$_id"}}},{$project:{  _id: 0,  city: "$_id",  population: 1, zip_codes:1}}])`
