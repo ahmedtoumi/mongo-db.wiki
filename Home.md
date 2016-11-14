@@ -130,3 +130,26 @@ As we see, if we would like to calculate the score average by class it's not pos
 
 ### Aggregation Using Projection
 This aggregation allow to reshape a document.
+For example if we want to trasform this document <br />
+`{` <br />
+`    "city" : "ACMAR",`<br />
+`    "loc" : [`<br />
+`        -86.51557,`<br />
+`        33.584132`<br />
+`    ],`<br />
+`    "pop" : 6055,`<br />
+`    "state" : "AL",`<br />
+`    "_id" : "35004"`<br />
+`}`<br />
+
+**To**
+
+`{`<br />
+    `"city" : "acmar",`<br />
+    `"pop" : 6055,`<br />
+    `"state" : "AL",`<br />
+    `"zip" : "35004"`<br />
+`}`<br />
+
+This query is the solution: <br />
+`db.zips.aggregate([{$project:{'zip':'$_id','city': {$toLower:"$city"}, 'pop':1, 'state':1, _id:0 }} ])`
